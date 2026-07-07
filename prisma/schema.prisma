@@ -1,20 +1,33 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
+"use server";
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
+import { prisma } from "@/lib/prisma";
 
-generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+export async function criarItem(formData: FormData) {
+  const nome = formData.get("nome") as string;
+  const quantidade = Number(formData.get("quantidade"));
+  const prioridade = formData.get("prioridade") as
+    | "ALTA"
+    | "MEDIA"
+    | "BAIXA";
+
+  // Enquanto ainda não configuramos o Clerk,
+  // deixe um valor temporário.
+  const userId = "TEMP_USER";
+
+  await prisma.item.create({
+    data: {
+      nome,
+      quantidade,
+      prioridade,
+      userId,
+    },
+  });
 }
 
-datasource db {
-  provider = "postgresql"
-}
+export async function editarItem() {}
 
-model Task {
-  id String @id @default(uuid())
-  title String
-  done Boolean @default(false)
-  userId String
-}
+export async function excluirItem() {}
+
+export async function marcarComprado() {}
+
+export async function listarItens() {}
